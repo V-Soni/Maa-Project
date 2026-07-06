@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: maa-wellness-companion
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      # Set the actual value in the Render dashboard (sync:false keeps it out of git).
+      - key: GROQ_API_KEY
+        sync: false
